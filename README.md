@@ -1,4 +1,4 @@
-# Viewstar — Construction & Infrastructure Review Platform
+# InfraScores.com — Infrastructure Intelligence & Ratings Platform
 
 Pure static Trustpilot-inspired review & engineering intelligence website covering **13 international construction companies** and **83 verified project records** across Europe, Australia, Arab countries, and Asia (Verification date: **9 December 2026**).
 

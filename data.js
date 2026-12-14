@@ -1,4 +1,4 @@
-// Project and company intelligence for the 9 December 2026 edition of Viewstar.
+// Project and company intelligence for the 9 December 2026 edition of InfraScores.com.
 // 13 International Construction Companies · 83 Verified Project Records.
 
 const sources = {

@@ -76,15 +76,17 @@ img { display: block; max-width: 100%; }
 }
 .skip:focus { left: 16px; }
 
-/* ---------------- Trustpilot Dark Header ---------------- */
+/* ---------------- White Brand Header ---------------- */
 .sitehead {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: var(--tp-charcoal);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--tp-ink);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e6e5df;
+  box-shadow: 0 2px 12px rgba(15, 33, 56, 0.05);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
 }
 body.is-awards .sitehead {
   position: fixed;
@@ -94,6 +96,7 @@ body.is-awards .sitehead {
   background: transparent;
   border-bottom: 0;
   box-shadow: none;
+  backdrop-filter: none;
 }
 body.is-awards:not(.is-scrolled) .sitehead::before {
   content: "";
@@ -105,6 +108,12 @@ body.is-awards:not(.is-scrolled) .sitehead::before {
   background: linear-gradient(180deg, rgba(12, 14, 13, 0.52) 0%, rgba(12, 14, 13, 0.18) 55%, rgba(12, 14, 13, 0) 100%);
   pointer-events: none;
   z-index: -1;
+}
+body.is-awards:not(.is-scrolled) .sitehead .brand-mark {
+  background: #ffffff;
+  padding: 2px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
 }
 body.is-awards:not(.is-scrolled) .sitehead .nav-link[aria-current="page"] {
   background: transparent;
@@ -119,7 +128,11 @@ body.is-awards:not(.is-scrolled) .sitehead .brand-text small {
   color: #ffffff;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
-body.is-awards:not(.is-scrolled) .sitehead .brand-text b em { color: #7ef2c3; }
+body.is-awards:not(.is-scrolled) .sitehead .brand-text b em { color: #64b5ff; }
+body.is-awards:not(.is-scrolled) .sitehead .menu-toggle {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
 body.is-awards.is-scrolled .sitehead {
   background: rgba(255, 255, 255, 0.96);
   color: var(--tp-ink);
@@ -127,9 +140,9 @@ body.is-awards.is-scrolled .sitehead {
   border-bottom: 1px solid #e6e5df;
   box-shadow: 0 4px 20px rgba(25, 25, 25, 0.06);
 }
-body.is-awards.is-scrolled .sitehead .brand-text b { color: var(--tp-ink); text-shadow: none; }
-body.is-awards.is-scrolled .sitehead .brand-text b em { color: #009e68; }
-body.is-awards.is-scrolled .sitehead .brand-text small { color: var(--tp-muted); text-shadow: none; }
+body.is-awards.is-scrolled .sitehead .brand-text b { color: #0f2138; text-shadow: none; }
+body.is-awards.is-scrolled .sitehead .brand-text b em { color: #0b63ce; }
+body.is-awards.is-scrolled .sitehead .brand-text small { color: #4a5b70; text-shadow: none; }
 body.is-awards.is-scrolled .sitehead .nav-link { color: var(--tp-subtext); text-shadow: none; }
 body.is-awards.is-scrolled .sitehead .nav-link:hover { background: var(--tp-cream); color: var(--tp-ink); }
 body.is-awards.is-scrolled .sitehead .nav-link[aria-current="page"] {
@@ -142,7 +155,7 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   border-color: var(--tp-border);
 }
 .header-inner {
-  height: 72px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -151,28 +164,37 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   flex: none;
 }
-.brand-mark { width: 32px; height: 32px; border-radius: 6px; }
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  object-fit: contain;
+  box-shadow: none;
+}
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 .brand-text b {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 20.5px;
+  font-weight: 800;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #0f2138;
 }
-.brand-text b em { font-style: normal; color: var(--tp-green); }
+.brand-text b em { font-style: normal; color: #0b63ce; }
 .brand-text small {
-  font-size: 10px;
+  margin-top: 2px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #a9a9a9;
+  letter-spacing: 0.075em;
+  color: #4a5b70;
   text-transform: uppercase;
 }
 
@@ -190,17 +212,17 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
-  color: #e4e4e4;
+  color: #334155;
   transition: background 0.18s ease, color 0.18s ease;
   white-space: nowrap;
 }
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: #f1f5fb;
+  color: #0f2138;
 }
 .nav-link[aria-current="page"] {
-  background: rgba(0, 182, 122, 0.18);
-  color: #6ce8b9;
+  background: #eaf2ff;
+  color: #0b63ce;
   font-weight: 600;
 }
 .saved-count {
@@ -211,7 +233,7 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   height: 20px;
   padding: 0 6px;
   border-radius: 99px;
-  background: var(--tp-green);
+  background: #0b63ce;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -231,15 +253,15 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   height: 38px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  border: 1px solid var(--tp-border);
+  color: var(--tp-ink);
   font-size: 13.5px;
   font-weight: 500;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .btn-header-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: #94a3b8;
+  background: #f8fafc;
 }
 
 .btn-primary {
@@ -304,7 +326,8 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   justify-content: center;
   padding: 1px 6px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #f1f5f9;
+  color: var(--tp-subtext);
   font-size: 11px;
   font-weight: 600;
 }
@@ -314,8 +337,8 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  border: 1px solid var(--tp-border);
+  color: #0f2138;
   align-items: center;
   justify-content: center;
 }
@@ -2268,7 +2291,19 @@ body.is-awards.is-scrolled .sitehead .menu-toggle {
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 32px;
 }
-.foot-summary p { margin-top: 12px; font-size: 13.5px; color: #b5b5b5; max-width: 280px; }
+.foot-summary p { margin-top: 14px; font-size: 13.5px; color: #b5b5b5; max-width: 290px; }
+.brand-footer {
+  display: inline-flex;
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+.brand-full-logo {
+  width: 224px;
+  height: auto;
+  display: block;
+}
 .foot-col h4 { color: #ffffff; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
 .foot-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .foot-col a { font-size: 13.5px; color: #b5b5b5; }
@@ -2405,10 +2440,12 @@ dialog.app-dialog::backdrop { background: rgba(25, 25, 25, 0.55); backdrop-filte
   .menu-toggle { display: inline-flex; }
   .tp-nav {
     position: fixed;
-    top: 72px;
+    top: 74px;
     left: 0;
     right: 0;
-    background: var(--tp-charcoal);
+    background: #ffffff;
+    border-bottom: 1px solid var(--tp-border);
+    box-shadow: var(--shadow-md);
     padding: 16px 24px 22px;
     flex-direction: column;
     align-items: stretch;
@@ -2419,14 +2456,22 @@ dialog.app-dialog::backdrop { background: rgba(25, 25, 25, 0.55); backdrop-filte
     transition: all 0.25s ease;
   }
   body.menu-open .tp-nav { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  body.is-awards.is-scrolled .tp-nav {
-    background: #ffffff;
-    border-bottom: 1px solid var(--tp-border);
-    box-shadow: var(--shadow-md);
+  body.is-awards:not(.is-scrolled).menu-open .sitehead .tp-nav .nav-link {
+    color: #334155;
+    text-shadow: none;
+  }
+  body.is-awards:not(.is-scrolled).menu-open .sitehead .tp-nav .nav-link[aria-current="page"] {
+    background: #fbf6e8;
+    color: #876114;
+    border-radius: 999px;
+    box-shadow: none;
   }
   .tp-dist-box { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .brand-mark { width: 36px; height: 36px; border-radius: 8px; }
+  .brand-text b { font-size: 18px; }
+  .brand-text small { font-size: 8px; letter-spacing: 0.04em; }
   .header-tools .btn-header-ghost span,
   .header-tools .kbd-hint { display: none; }
   .tp-search-bar { flex-direction: column; border-radius: 16px; padding: 10px; align-items: stretch; }

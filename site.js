@@ -44,11 +44,12 @@
   let awardQuery = '';
   let awardSlideIndex = 0;
   let awardCarouselTimer = null;
-  const AWARD_SUBMISSIONS_KEY = 'viewstar-award-submissions-v1';
+  const AWARD_SUBMISSIONS_KEY = 'infrascores-award-submissions-v1';
 
   function loadAwardSubmissions() {
     try {
-      const saved = JSON.parse(localStorage.getItem(AWARD_SUBMISSIONS_KEY) || '[]');
+      const raw = localStorage.getItem(AWARD_SUBMISSIONS_KEY) || localStorage.getItem('viewstar-award-submissions-v1') || '[]';
+      const saved = JSON.parse(raw);
       return Array.isArray(saved) ? saved : [];
     } catch { return []; }
   }
@@ -370,7 +371,7 @@
           <div class="tp-promo-banner">
             <div>
               <p class="eyebrow" style="color:#005f3e;">Open Verification</p>
-              <h2>We’re Viewstar — independent reviews built on primary records</h2>
+              <h2>We’re InfraScores.com — independent reviews built on primary records</h2>
               <p>Every company TrustScore and project dossier combines dated official disclosures with candid stakeholder and workforce reviews across Europe, Australia, the Gulf, and Asia.</p>
               <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
                 <a class="btn-dark" href="#/about">Our verification standards →</a>
@@ -451,7 +452,7 @@
     const rest = stories.slice(6);
     return `<header class="news-masthead">
         <div class="news-masthead-bar">
-          <span>Viewstar Global Infrastructure Desk</span>
+          <span>InfraScores.com Global Infrastructure Desk</span>
           <span>Edition · 9 December 2026</span>
         </div>
         <div class="news-masthead-main">
@@ -640,12 +641,12 @@
   }
 
   function about() {
-    return lead('About Viewstar', 'How TrustScores & project verification work', 'An open review platform combining verified infrastructure records with candid project and workforce reviews.')
+    return lead('About InfraScores.com', 'How TrustScores & project verification work', 'An open review platform combining verified infrastructure records with candid project and workforce reviews.')
       + `<div class="about-grid">
         <article class="about-card">
           <p class="eyebrow">Open Reviews</p>
           <h2>Every voice counts</h2>
-          <p>Viewstar presents the full spectrum of project stakeholder and workforce ratings using transparent TrustScore averages and star distribution bars.</p>
+          <p>InfraScores.com presents the full spectrum of project stakeholder and workforce ratings using transparent TrustScore averages and star distribution bars.</p>
         </article>
         <article class="about-card">
           <p class="eyebrow">Attribution</p>
@@ -892,7 +893,7 @@
       ['01 · Design Excellence', 'Form, proportion & material craft', 'Projects are evaluated anonymously on architectural clarity, spatial innovation, and enduring civic presence across public, cultural, and commercial typologies.'],
       ['02 · Structural & Climate Craft', 'Low-carbon & resilient engineering', 'Citations recognise timber-steel hybrids, biophilic vertical shading, seismic damping, and coastal climate-resilient envelopes.'],
       ['03 · Urban Integration', 'Public realm & city fabric', 'Laureates demonstrate thoughtful integration with transit corridors, waterfront promenades, healthcare campuses, and neighbourhood streetscapes.'],
-      ['04 · Exhibition & Monograph', '“The City and the World” archive', 'Winning works are showcased in international touring exhibitions and published in the annual Viewstar Architecture & Infrastructure Monograph.']
+      ['04 · Exhibition & Monograph', '“The City and the World” archive', 'Winning works are showcased in international touring exhibitions and published in the annual InfraScores.com Architecture & Infrastructure Monograph.']
     ];
     const timeline = [
       ['15 Jan 2027', 'Early Registration Opens', 'Initial project dossier, credits, and category selection.'],
@@ -928,7 +929,7 @@
 
       <section class="awards-intro-head">
         <p class="awards-closing-note">Closing date for applications: December 15th, 2026</p>
-        <h1>Awarded Categories for Viewstar Architecture Awards 2026</h1>
+        <h1>Awarded Categories for InfraScores.com Architecture Awards 2026</h1>
         <p class="awards-intro-sub">The World’s Foremost International Distinguished Building, Landscape Architecture, and Urban Infrastructure Awards Program</p>
         <div class="awards-intro-actions">
           <button type="button" class="btn-apply-gold" data-scroll-target="awards-submit-section">Apply Online · Submit Project</button>
@@ -1100,7 +1101,7 @@
     else {
       title = 'Page not found';
       tab = '';
-      html = lead('Viewstar', 'Route not found', 'That address does not match an active project, company profile, or news story.') + '<a class="btn-primary" href="#/">Back to Home</a>';
+      html = lead('InfraScores.com', 'Route not found', 'That address does not match an active project, company profile, or news story.') + '<a class="btn-primary" href="#/">Back to Home</a>';
     }
 
     main.innerHTML = isHome ? html : `<div class="page-shell${route === 'awards' ? ' is-awards-shell' : ''}"><div class="wrap">${html}</div></div>`;
@@ -1113,7 +1114,7 @@
         hero.addEventListener('mouseleave', startAwardCarousel);
       }
     } else stopAwardCarousel();
-    document.title = isHome ? 'Viewstar — Read Reviews & TrustScores Across Global Infrastructure' : `${title} | Viewstar`;
+    document.title = isHome ? 'InfraScores.com — Read Reviews & TrustScores Across Global Infrastructure' : `${title} | InfraScores.com`;
 
     document.querySelectorAll('[data-nav]').forEach(a => {
       if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page');
